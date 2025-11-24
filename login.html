@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login/Register</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="auth-card">
+    <h1>Welcome</h1>
+    <h2>Please sign in or create an account</h2>
+
+    <div class="tab-buttons">
+      <button class="tab active" data-tab="login">Login</button>
+      <button class="tab" data-tab="register">Register</button>
+    </div>
+
+    <form id="login-form" class="form active">
+      <label for="email">Email</label>
+      <input id="email" type="email" placeholder="Enter your email" required />
+
+      <label for="password">Password</label>
+      <input id="password" type="password" placeholder="Enter your password" required />
+
+      <div class="row">
+        <label><input type="checkbox" /> Remember me</label>
+        <a href="#">Forgot password?</a>
+      </div>
+
+      <button type="submit">Sign In</button>
+
+      <div class="divider">Or continue with</div>
+      <div class="gitbutton">
+        <button type="button">Google</button>
+        <button type="button">GitHub</button>
+      </div>
+    </form>
+
+    <form id="register-form" class="form">
+      <label for="name">Full Name</label>
+      <input id="name" type="text" placeholder="Enter your full name" required />
+
+      <label for="email">Email</label>
+      <input id="email" type="email" placeholder="Enter your email" required />
+
+      <label for="password">Password</label>
+      <input id="password" type="password" placeholder="Create a password" required />
+
+      <label for="confirm">Confirm Password</label>
+      <input id="confirm" type="password" placeholder="Confirm your password" required />
+
+      <label><input type="checkbox" /> I agree to terms and conditions</label>
+
+      <button type="submit">Create Account</button>
+    </form>
+
+    <button class="help">Help?</button>
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll('.tab');
+    const loginForm = document.getElementById('login-form');
+    const registerForm = document.getElementById('register-form');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+
+        if (tab.dataset.tab === 'login') {
+          loginForm.classList.add('active');
+          registerForm.classList.remove('active');
+        } else {
+          registerForm.classList.add('active');
+          loginForm.classList.remove('active');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
